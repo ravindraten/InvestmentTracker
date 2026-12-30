@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three redesign directions — R&amp;S Portfolio</title>
+  <meta name="description" content="Three working UI redesign concepts for the R&S Investment Tracker: Quiet Ledger, Night Pulse and Orbit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f1ea;
+      --card: #fbfaf6;
+      --white: #ffffff;
+      --ink: #171c18;
+      --ink-soft: #374039;
+      --muted: #6d746d;
+      --faint: #989d94;
+      --line: #dfdacf;
+      --line-soft: #eae6dd;
+      --green: #244c3a;
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(ellipse 52% 34% at 8% -4%, rgba(193, 150, 63, 0.10), transparent 66%),
+        radial-gradient(ellipse 46% 32% at 94% 8%, rgba(182, 120, 91, 0.08), transparent 70%),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .ico { display: block; flex: none; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+    .skip-link { position: fixed; left: 16px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+    .skip-link:focus { top: 14px; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+
+    /* ── Nav ─────────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 30; background: rgba(243, 241, 234, 0.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(223, 218, 207, 0.65);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: var(--ink); color: #f7f2e6; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; flex: none; }
+    .brand-mark span { color: #d7b46b; margin: 0 1px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text strong { font-family: var(--serif); font-size: 17px; font-weight: 500; letter-spacing: -0.015em; }
+    .brand-text small { font-size: 9.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { padding: 8px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--muted); transition: background .18s, color .18s; white-space: nowrap; }
+    .nav-links a:hover { background: rgba(23, 28, 24, 0.06); color: var(--ink); }
+    .nav-links a.nav-cta { background: var(--card); border: 1px solid var(--line); color: var(--ink-soft); margin-left: 8px; display: inline-flex; align-items: center; gap: 6px; }
+    .nav-links a.nav-cta:hover { background: #fff; border-color: #c8c2b5; }
+    @media (max-width: 860px) { .nav-links a.nav-anchor { display: none; } }
+    @media (max-width: 520px) { .brand-text small { display: none; } .nav-links a.nav-cta { margin-left: 0; padding: 8px 11px; } .wrap { padding: 0 18px; } }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    .hero { padding: 68px 0 48px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 56px; align-items: center; }
+    .eyebrow { margin: 0 0 18px; display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(36, 76, 58, 0.13); }
+    .hero h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(46px, 6.1vw, 78px); line-height: 0.99; letter-spacing: -0.045em; }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--green); }
+    .hero-side { padding-bottom: 6px; }
+    .hero-side p { margin: 0; color: var(--ink-soft); font-size: 15.5px; line-height: 1.7; }
+    .hero-side p + p { margin-top: 14px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    .hero-side .mini-stats { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .mini-stats div { display: flex; flex-direction: column; gap: 2px; }
+    .mini-stats strong { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+    .mini-stats span { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-top: 4px; }
+    @media (max-width: 940px) { .hero { grid-template-columns: 1fr; gap: 26px; padding: 52px 0 38px; } .hero-side { max-width: 640px; } }
+
+    /* ── Concept cards ───────────────────────────────────────── */
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 22px; flex-wrap: wrap; }
+    .section-head h2 { margin: 0; font-family: var(--serif); font-size: 36px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
+    .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; max-width: 560px; }
+    .concepts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .concept {
+      --accent: var(--green);
+      --accent-soft: #e6eee7;
+      position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 26px; overflow: hidden;
+      box-shadow: 0 24px 60px -48px rgba(23, 28, 24, 0.45); transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .concept:hover { transform: translateY(-4px); box-shadow: 0 34px 68px -44px rgba(23, 28, 24, 0.52); border-color: #cfc9ba; }
+    .concept::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent); z-index: 2; }
+    .concept.pulse { --accent: #3d5510; --accent-soft: #eef5d9; }
+    .concept.orbit { --accent: #2f5d46; --accent-soft: #e6eee6; }
+    .concept-top { padding: 24px 24px 0; display: flex; align-items: flex-start; gap: 12px; }
+    .concept-num { font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border-radius: 9px; padding: 5px 9px; line-height: 1.2; flex: none; letter-spacing: 0.02em; }
+    .concept-tags { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 5px; }
+    .concept-tags span { font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); background: rgba(23, 28, 24, 0.05); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+    .concept-title { padding: 14px 24px 16px; }
+    .concept-title h3 { margin: 0; font-family: var(--serif); font-size: 32px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
+    .concept-title p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; min-height: 40px; }
+    .browser { margin: 0 18px; border-radius: 16px; overflow: hidden; background: #1a1c1b; border: 1px solid rgba(23, 28, 24, 0.14); box-shadow: 0 18px 34px -24px rgba(23, 28, 24, 0.55); }
+    .browser-bar { height: 26px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #232624; }
+    .browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); flex: none; }
+    .browser-bar span { margin-left: 7px; font-size: 8.5px; font-weight: 600; letter-spacing: .04em; color: rgba(255, 255, 255, 0.44); background: rgba(255, 255, 255, 0.07); border-radius: 999px; padding: 2px 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shot-link { display: block; position: relative; aspect-ratio: 1440 / 1100; overflow: hidden; background: #e5e3dd; }
+    .shot-link img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .concept:hover .shot-link img { transform: scale(1.025); }
+    .shot-hover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%); opacity: 0; transition: opacity .22s, transform .22s; background: rgba(17, 22, 18, 0.86); color: #fff; font-size: 12px; font-weight: 700; padding: 10px 15px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; backdrop-filter: blur(8px); pointer-events: none; }
+    .shot-link:hover .shot-hover, .shot-link:focus-visible .shot-hover { opacity: 1; transform: translate(-50%, -50%); }
+    .shot-link::after { content: ''; position: absolute; inset: 0; background: rgba(12, 15, 13, 0.22); opacity: 0; transition: opacity .22s; pointer-events: none; }
+    .shot-link:hover::after, .shot-link:focus-visible::after { opacity: 1; }
+    .concept-body { padding: 20px 24px 0; display: flex; flex-direction: column; flex: 1; }
+    .concept-body > p { margin: 0 0 15px; font-size: 13px; line-height: 1.65; color: var(--ink-soft); }
+    .simpler-label { margin: 0 0 8px; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); }
+    .simpler { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 7px; }
+    .simpler li { position: relative; padding-left: 20px; font-size: 12.5px; font-weight: 500; color: var(--ink-soft); line-height: 1.5; }
+    .simpler li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 8px; height: 5px; border-left: 1.8px solid var(--accent); border-bottom: 1.8px solid var(--accent); transform: rotate(-45deg); border-radius: 1px; }
+    .concept-meta { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-soft); display: grid; gap: 7px; }
+    .concept-meta div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .concept-meta dt, .concept-meta .k { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+    .concept-meta .v { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); text-align: right; }
+    .concept-cta { margin-top: 18px; padding: 0 24px 24px; }
+    .concept-cta a { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 14px; background: var(--accent); color: #fff; padding: 13px 16px; font-size: 13px; font-weight: 700; transition: filter .2s, transform .2s; }
+    .concept.pulse .concept-cta a { background: #19210f; color: #d6fa7e; }
+    .concept-cta a:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .concept-cta a span { display: inline-flex; align-items: center; gap: 7px; }
+    .concept-cta a small { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .62; }
+    @media (max-width: 1040px) {
+      .concepts { grid-template-columns: 1fr; gap: 24px; max-width: 660px; margin: 0 auto; }
+      .concept-title p { min-height: 0; }
+    }
+
+    /* ── Mobile showcase ─────────────────────────────────────── */
+    .mobile-showcase { margin-top: 74px; }
+    .phones { display: flex; justify-content: center; align-items: flex-start; gap: 44px; flex-wrap: wrap; padding: 14px 0 8px; }
+    .phone-item { width: 216px; text-align: center; }
+    .phone { width: 202px; margin: 0 auto; padding: 7px; border-radius: 34px; background: #191b1a; box-shadow: 0 30px 54px -28px rgba(23, 28, 24, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.08); position: relative; }
+    .phone::before { content: ''; position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 56px; height: 14px; border-radius: 999px; background: #191b1a; z-index: 2; }
+    .phone img { width: 100%; height: auto; border-radius: 27px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top center; }
+    .phone-item h3 { margin: 18px 0 4px; font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -0.025em; }
+    .phone-item p { margin: 0 auto; max-width: 230px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .phone-item a { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 11.5px; font-weight: 800; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+    .phone-item a:hover { color: var(--green); border-color: var(--green); }
+    @media (max-width: 760px) { .phones { gap: 30px; } .phone-item { width: 190px; } .phone { width: 178px; } }
+    @media (max-width: 480px) { .phone-item { width: 100%; } .phone { width: 196px; } }
+
+    /* ── Compare table ───────────────────────────────────────── */
+    .compare { margin-top: 76px; }
+    .table-shell { background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow-x: auto; box-shadow: 0 24px 60px -52px rgba(23, 28, 24, 0.4); }
+    table { width: 100%; min-width: 780px; border-collapse: collapse; }
+    th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+    thead th { padding-top: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); background: rgba(243, 241, 234, 0.45); }
+    thead th:first-child { width: 17%; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--faint); vertical-align: bottom; }
+    thead th .th-name { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; color: var(--ink); }
+    thead th .th-name i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    thead th .th-kicker { display: block; margin-top: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+    tbody th { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-top: 18px; }
+    tbody td { font-size: 13px; font-weight: 500; color: var(--ink-soft); line-height: 1.55; }
+    tbody td strong { font-weight: 700; color: var(--ink); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: rgba(243, 241, 234, 0.28); }
+    .table-hint { display: none; margin: 10px 4px 0; font-size: 11.5px; font-weight: 600; color: var(--faint); }
+    @media (max-width: 820px) { .table-hint { display: block; } }
+
+    /* ── Shared features band ────────────────────────────────── */
+    .shared { margin-top: 76px; background: #171d18; color: #f2efe5; border-radius: 30px; padding: 38px 38px 36px; position: relative; overflow: hidden; }
+    .shared::before { content: ''; position: absolute; right: -110px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 168, 76, 0.22), transparent 66%); pointer-events: none; }
+    .shared-head { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 28px; flex-wrap: wrap; }
+    .shared .eyebrow { color: #cfb576; margin-bottom: 12px; }
+    .shared .eyebrow i { background: #cfb576; box-shadow: 0 0 0 4px rgba(207, 181, 118, 0.15); }
+    .shared h2 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; max-width: 580px; }
+    .shared-head > p { margin: 0; max-width: 390px; color: rgba(242, 239, 229, 0.68); font-size: 13px; line-height: 1.7; }
+    .feature-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .feature { background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 18px; padding: 18px 18px 17px; }
+    .feature .f-ico { width: 34px; height: 34px; border-radius: 11px; background: rgba(207, 181, 118, 0.14); color: #dcc286; display: grid; place-items: center; margin-bottom: 14px; }
+    .feature h3 { margin: 0 0 5px; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+    .feature p { margin: 0; font-size: 12px; line-height: 1.6; color: rgba(242, 239, 229, 0.64); }
+    .shared-foot { position: relative; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 11.5px; color: rgba(242, 239, 229, 0.52); }
+    .shared-foot code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #dcc286; background: rgba(207, 181, 118, 0.1); border-radius: 6px; padding: 2px 6px; }
+    .shared-foot a { display: inline-flex; align-items: center; gap: 6px; color: #f2efe5; font-weight: 700; border-bottom: 1px solid rgba(242, 239, 229, 0.35); padding-bottom: 1px; }
+    .shared-foot a:hover { color: #dcc286; border-color: #dcc286; }
+    @media (max-width: 980px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .shared { padding: 26px 20px 24px; border-radius: 24px; } .feature-grid { grid-template-columns: 1fr; } }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    .footer { padding: 34px 0 42px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--faint); font-size: 11.5px; font-weight: 500; }
+    .footer a { color: var(--ink-soft); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .footer a:hover { color: var(--green); }
+    .footer .dot-sep { margin: 0 7px; color: var(--line); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#concepts">Skip to concepts</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="Redesign directions home">
+        <span class="brand-mark">R<span>&amp;</span>S</span>
+        <span class="brand-text"><strong>Redesign Lab</strong><small>Investment Tracker</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a class="nav-anchor" href="#quiet-ledger">Quiet Ledger</a>
+        <a class="nav-anchor" href="#night-pulse">Night Pulse</a>
+        <a class="nav-anchor" href="#orbit">Orbit</a>
+        <a class="nav-anchor" href="#compare">Compare</a>
+        <a class="nav-cta" href="../index.html">Current app <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><i aria-hidden="true"></i>Three directions · One portfolio</p>
+        <h1>Three simpler ways to see <em>everything you own.</em></h1>
+      </div>
+      <div class="hero-side">
+        <p>Same portfolio, same features — three very different feels. Each direction below is a working prototype, not a static mockup.</p>
+        <p>Open any concept and choose Ravindra or Supriya to reveal their holdings — Combined is a high-level overview with the assets section hidden. Asset rows stay in the currency you entered: EUR in euros, INR in rupees.</p>
+        <p>All previews and prototypes use public dummy demo data only — no real portfolio figures appear here.</p>
+        <div class="mini-stats">
+          <div><strong>€59k</strong><span>Demo portfolio</span></div>
+          <div><strong>7</strong><span>Demo holdings</span></div>
+          <div><strong>3</strong><span>Working concepts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepts" aria-label="The three concepts">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">Pick a personality</p>
+          <h2>Same facts, three moods.</h2>
+          <p>All three remove the clutter of five summary cards, four charts and three rate bars — they just disagree about what “calm” should look like.</p>
+        </div>
+      </div>
+
+      <div class="concepts">
+        <!-- 01 Quiet Ledger -->
+        <article class="concept ledger" id="quiet-ledger">
+          <div class="concept-top">
+            <span class="concept-num">01</span>
+            <div class="concept-tags"><span>Light</span><span>Editorial</span><span>Single ledger</span></div>
+          </div>
+          <div class="concept-title">
+            <h3>Quiet Ledger</h3>
+            <p>Your portfolio, read like a well-set annual report.</p>
+          </div>
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>quiet-ledger</span></div>
+            <a class="shot-link" href="ledger.html" aria-label="Open the Quiet Ledger concept">
+              <img src="screenshots/ledger-desktop.png" alt="Quiet Ledger desktop preview: warm cream page with a large serif portfolio value, allocation donut and one unified holdings table" width="1440" height="1100">
+              <span class="shot-hover">Open live prototype <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+          </div>
+          <div class="concept-body">
+            <p>Warm paper tones, a serif headline and one unified ledger replace the stacked cards and split tables. The numbers feel considered, not shouted.</p>
+            <p class="simpler-label">What gets simpler</p>
+            <ul class="simpler">
+              <li>One ledger view per owner; Combined hides the assets section entirely</li>
+              <li>FX, gold, silver and backups tucked behind one button</li>
+              <li>Zero-balance entries hidden until you ask for them</li>
+            </ul>
+            <div class="concept-meta">
+              <div><span class="k">Feels like</span><span class="v">Private banking</span></div>
+              <div><span class="k">Best for</span><span class="v">Calm, at-a-glance reviews</span></div>
+              <div><span class="k">Signature</span><span class="v">Fraunces serif + sage green</span></div>
+            </div>
+          </div>
+          <div class="concept-cta">
+            <a href="ledger.html"><span>Open Quiet Ledger <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Concept 01</small></a>
+          </div>
+        </article>
+
+        <!-- 02 Night Pulse -->
+        <article class="concept pulse" id="night-pulse">
+          <div class="concept-top">
+            <span class="concept-num">02</span>
+            <div class="concept-tags"><span>Dark</span><span>Dashboard</span><span>Data-dense</span></div>
+          </div>
+          <div class="concept-title">
+            <h3>Night Pulse</h3>
+            <p>A dark command centre where the numbers lead.</p>
+          </div>
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>night-pulse</span></div>
+            <a class="shot-link" href="pulse.html" aria-label="Open the Night Pulse concept">
+              <img src="screenshots/pulse-desktop.png" alt="Night Pulse desktop preview: dark sidebar, lime net worth figure, allocation donut, owner cards and compact positions table" width="1440" height="1100">
+              <span class="shot-hover">Open live prototype <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+          </div>
+          <div class="concept-body">
+            <p>A fixed sidebar and a twelve-column bento put net worth, allocation, owner split, currency mix and rates on one screen before the positions list even starts.</p>
+            <p class="simpler-label">What gets simpler</p>
+            <ul class="simpler">
+              <li>Summary becomes one bento grid instead of stacked cards</li>
+              <li>Owner switching lives in the sidebar, always in reach</li>
+              <li>Mono labels and lime accents make figures easy to scan</li>
+            </ul>
+            <div class="concept-meta">
+              <div><span class="k">Feels like</span><span class="v">Trading terminal</span></div>
+              <div><span class="k">Best for</span><span class="v">Frequent checking &amp; detail</span></div>
+              <div><span class="k">Signature</span><span class="v">Space Grotesk + lime on black</span></div>
+            </div>
+          </div>
+          <div class="concept-cta">
+            <a href="pulse.html"><span>Open Night Pulse <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Concept 02</small></a>
+          </div>
+        </article>
+
+        <!-- 03 Orbit -->
+        <article class="concept orbit" id="orbit">
+          <div class="concept-top">
+            <span class="concept-num">03</span>
+            <div class="concept-tags"><span>Live in app</span><span>Soft</span><span>Phone-first</span></div>
+          </div>
+          <div class="concept-title">
+            <h3>Orbit</h3>
+            <p>A soft, friendly wallet for your joint portfolio.</p>
+          </div>
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>orbit</span></div>
+            <a class="shot-link" href="orbit.html" aria-label="Open the Orbit concept">
+              <img src="screenshots/orbit-desktop.png" alt="Orbit desktop preview: deep sage gradient hero card, warm cream portfolio mix card, owner cards and two-column asset tiles" width="1440" height="1100">
+              <span class="shot-hover">Open live prototype <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+          </div>
+          <div class="concept-body">
+            <p>A deep sage gradient hero, warm cream cards and roomy asset tiles give the tracker a modern-app feel while borrowing Quiet Ledger’s calmer palette.</p>
+            <p class="simpler-label">What gets simpler</p>
+            <ul class="simpler">
+              <li>Owner switch sits inside the hero, right beside the total</li>
+              <li>Assets become tappable two-column tiles, not table rows</li>
+              <li>Forms open as centred sheets that feel native on phones</li>
+            </ul>
+            <div class="concept-meta">
+              <div><span class="k">Feels like</span><span class="v">Modern banking app</span></div>
+              <div><span class="k">Best for</span><span class="v">Phone-first, everyday use</span></div>
+              <div><span class="k">Signature</span><span class="v">Sora + sage &amp; cream</span></div>
+            </div>
+          </div>
+          <div class="concept-cta">
+            <a href="orbit.html"><span>Open Orbit prototype <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Live in app</small></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mobile-showcase" aria-labelledby="mobileTitle">
+      <div class="section-head" style="justify-content:center; text-align:center; margin-bottom:8px">
+        <div>
+          <p class="eyebrow" style="justify-content:center; margin-bottom:10px">On the phone too</p>
+          <h2 id="mobileTitle">Same ideas, small-screen edition.</h2>
+          <p style="margin-left:auto;margin-right:auto">Every concept is fully responsive. Tables become cards, tabs stay reachable, and forms slide up from the bottom.</p>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="phone-item">
+          <div class="phone"><img src="screenshots/ledger-mobile.png" alt="Quiet Ledger mobile preview" width="780" height="1688"></div>
+          <h3>Quiet Ledger</h3>
+          <p>Editorial calm on a small screen — tabs stay on top and the allocation stacks neatly.</p>
+          <a href="ledger.html">Open concept <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </div>
+        <div class="phone-item">
+          <div class="phone"><img src="screenshots/pulse-mobile.png" alt="Night Pulse mobile preview" width="780" height="1688"></div>
+          <h3>Night Pulse</h3>
+          <p>The sidebar folds into owner tabs, and the bento becomes one focused vertical feed.</p>
+          <a href="pulse.html">Open concept <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </div>
+        <div class="phone-item">
+          <div class="phone"><img src="screenshots/orbit-mobile.png" alt="Orbit mobile preview" width="780" height="1688"></div>
+          <h3>Orbit</h3>
+          <p>Hero, mix and tiles reflow into a single friendly scroll with bottom-sheet editing.</p>
+          <a href="orbit.html">Open concept <svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare" id="compare" aria-labelledby="compareTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">At a glance</p>
+          <h2 id="compareTitle">Which one fits how you use it?</h2>
+        </div>
+      </div>
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">The details</th>
+              <th scope="col"><span class="th-name"><i style="background:#244c3a"></i>Quiet Ledger</span><span class="th-kicker">Calm &amp; editorial</span></th>
+              <th scope="col"><span class="th-name"><i style="background:#c7f464"></i>Night Pulse</span><span class="th-kicker">Dark &amp; focused</span></th>
+              <th scope="col"><span class="th-name"><i style="background:#2f5d46"></i>Orbit</span><span class="th-kicker">Soft &amp; friendly</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">First impression</th>
+              <td>Warm, quiet, almost magazine-like. The net worth figure is the hero.</td>
+              <td>Confident and technical. Sidebar + bento say “everything is under control”.</td>
+              <td>Warm and app-like. The sage gradient card makes the total feel calm but still special.</td>
+            </tr>
+            <tr>
+              <th scope="row">Switching owner</th>
+              <td>Pill tabs in the top bar, plus the two owner cards.</td>
+              <td>Sidebar links with live holding counts; also the owner tiles and hero legend.</td>
+              <td>Pill inside the gradient hero, the two owner chips, or the owner cards.</td>
+            </tr>
+            <tr>
+              <th scope="row">Holdings view</th>
+              <td><strong>One table per owner</strong>, amounts in their original EUR or INR, with zero-balance rows tucked away. Combined hides the section.</td>
+              <td><strong>Compact positions table</strong> with a currency column and native amounts when Ravindra or Supriya is selected; hidden in Combined.</td>
+              <td><strong>Two-column asset tiles</strong> with native amounts and a currency badge; tap anywhere on a tile to edit it.</td>
+            </tr>
+            <tr>
+              <th scope="row">Summary layout</th>
+              <td>Large hero + donut, then two owner cards and a currency card.</td>
+              <td>Bento grid: hero, donut, two owners, currency mix and market rates.</td>
+              <td>Gradient hero + mix card, then two owner cards and a rates strip.</td>
+            </tr>
+            <tr>
+              <th scope="row">Add / edit</th>
+              <td>A right-side ledger drawer.</td>
+              <td>A right-side dark drawer.</td>
+              <td>A centred modal that becomes a bottom sheet on phones.</td>
+            </tr>
+            <tr>
+              <th scope="row">Best if…</th>
+              <td>You check the portfolio weekly and want it to feel calm and considered.</td>
+              <td>You like dark mode, dense information and having every control visible.</td>
+              <td>You mostly check on your phone and want the tracker to feel like a money app.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">Swipe the table sideways to compare all three →</p>
+    </section>
+
+    <section class="shared" aria-labelledby="sharedTitle">
+      <div class="shared-head">
+        <div>
+          <p class="eyebrow"><i aria-hidden="true"></i>Under the skin</p>
+          <h2 id="sharedTitle">Different looks. Same real tracker.</h2>
+        </div>
+        <p>These are not pictures. Each concept is a complete, self-contained page using only the public dummy demo data. Try the buttons — everything works.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="f-ico"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div>
+          <h3>Real editing</h3>
+          <p>Add, rename, recategorise, re-value or remove a holding for either owner. Gold and silver auto-calculate from grams × price.</p>
+        </div>
+        <div class="feature">
+          <div class="f-ico"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+          <h3>Smarter lists</h3>
+          <p>Search by name, note or owner, filter with category chips, sort three ways, and hide zero-balance entries until they are needed.</p>
+        </div>
+        <div class="feature">
+          <div class="f-ico"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div>
+          <h3>Native amounts, live totals</h3>
+          <p>Asset rows stay in the currency you entered — EUR or INR — with no conversion. Edit FX, gold and silver rates by hand or pull live prices; overview totals, shares and metal values recalculate.</p>
+        </div>
+        <div class="feature">
+          <div class="f-ico"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></div>
+          <h3>Safe backup</h3>
+          <p>Export the same JSON layout as your live tracker, import it into a concept, or reset back to the dummy demo data in two clicks.</p>
+        </div>
+      </div>
+      <div class="shared-foot">
+        <span>Prototype data stays local: each concept uses its own <code>rs_concept_*</code> key and never touches <code>rs_investments</code> or Supabase.</span>
+        <a href="../index.html">Open the current tracker <svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>R&amp;S Investment Tracker <span class="dot-sep">/</span> Three UI directions <span class="dot-sep">/</span> Built with dummy demo data only</span>
+      <a href="ledger.html">01 Quiet Ledger</a>
+      <a href="pulse.html">02 Night Pulse</a>
+      <a href="orbit.html">03 Orbit</a>
+    </footer>
+  </main>
+</body>
+</html>
